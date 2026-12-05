@@ -78,9 +78,37 @@ Goal: Building innovative software solutions
 <img width="49%" src="https://github-readme-stats.vercel.app/api?username=kanak8148&show_icons=true&theme=tokyonight&hide_border=true&title_color=00C6FF&icon_color=9D50BB&bg_color=0D1117"/>
 
 <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kanak8148&
+name: Generate Snake Animation
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak8148/kanak8148/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kanak8148/kanak8148/output/github-snake.svg" />
-  <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/kanak8148/kanak8148/output/github-snake.svg" />
-</picture>
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Generate snake SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Push SVG to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
