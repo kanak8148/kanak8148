@@ -78,3 +78,9 @@ Goal: Building innovative software solutions
 <img width="49%" src="https://github-readme-stats.vercel.app/api?username=kanak8148&show_icons=true&theme=tokyonight&hide_border=true&title_color=00C6FF&icon_color=9D50BB&bg_color=0D1117"/>
 
 <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kanak8148&
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak8148/kanak8148/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kanak8148/kanak8148/output/github-snake.svg" />
+  <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/kanak8148/kanak8148/output/github-snake.svg" />
+</picture>
